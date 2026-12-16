@@ -1,16 +1,25 @@
-Welcome to your new dbt project!
+# dbt transformations
 
-### Using the starter project
+This dbt project transforms TfL Underground status snapshots stored in
+PostgreSQL.
 
-Try running the following commands:
-- dbt run
-- dbt test
+## Models
 
+- `models/staging/stg_tfl_status.sql` cleans the raw records and normalizes
+  line IDs.
+- `models/marts/latest_tfl_status.sql` selects the latest status for each
+  line.
 
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
-# DataPipeline
+## Run dbt
+
+From the project root, after starting PostgreSQL and loading data:
+
+```bash
+cd tfl_dbt
+../venv/bin/dbt debug --profiles-dir .
+../venv/bin/dbt run --profiles-dir .
+../venv/bin/dbt test --profiles-dir .
+```
+
+For complete setup and dashboard instructions, see the
+[project README](../README.md).
