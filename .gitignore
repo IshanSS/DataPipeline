@@ -1,6 +1,10 @@
-
-target/
-dbt_packages/
-logs/
-profiles.yml
 .env
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+logs/
+tfl_dbt/target/
+tfl_dbt/dbt_packages/
+tfl_dbt/logs/
+tfl_dbt/.user.yml
