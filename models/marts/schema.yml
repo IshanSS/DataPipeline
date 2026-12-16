@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: latest_tfl_status
+    description: Most recent status snapshot for each TfL tube line
+    columns:
+      - name: line_id
+        data_tests:
+          - unique
+          - not_null
+      - name: line_name
+        data_tests:
+          - not_null

@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: tfl
+    schema: public
+    tables:
+      - name: raw_tfl_status
